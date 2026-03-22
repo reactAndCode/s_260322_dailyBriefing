@@ -1,0 +1,3 @@
+yfinance
+jinja2
+pandas

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body style="font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #333;">
+    <div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+        <h2 style="border-bottom: 2px solid #333; padding-bottom: 10px;">전일 시장 요약</h2>
+        
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top: 20px;">
+            <tr>
+                <td width="48%" valign="top">
+                    <!-- 국내 -->
+                    <h3 style="color: #555; border-bottom: 1px solid #ddd; padding-bottom: 5px;">국내</h3>
+                    <table width="100%" style="border-collapse: collapse; text-align: center; margin-bottom: 25px;">
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 50%;">코스피</th>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 50%;">코스닥</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.KOSPI.change > 0 else '#1d3557' if data.KOSPI.change < 0 else '#333' }};">
+                                    {{ data.KOSPI.price }}<br>
+                                    <span style="font-size: 0.9em;">
+                                        {{ '▲' if data.KOSPI.change > 0 else '▼' if data.KOSPI.change < 0 else '-' }} {{ data.KOSPI.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.KOSDAQ.change > 0 else '#1d3557' if data.KOSDAQ.change < 0 else '#333' }};">
+                                    {{ data.KOSDAQ.price }}<br>
+                                    <span style="font-size: 0.9em;">
+                                        {{ '▲' if data.KOSDAQ.change > 0 else '▼' if data.KOSDAQ.change < 0 else '-' }} {{ data.KOSDAQ.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- 해외 -->
+                    <h3 style="color: #555; border-bottom: 1px solid #ddd; padding-bottom: 5px;">해외</h3>
+                    <table width="100%" style="border-collapse: collapse; text-align: center; margin-bottom: 25px;">
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 50%;">다우 산업</th>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 50%;">나스닥 종합</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.Dow.change > 0 else '#1d3557' if data.Dow.change < 0 else '#333' }};">
+                                    {{ data.Dow.price }}<br>
+                                    <span style="font-size: 0.9em;">
+                                        {{ '▲' if data.Dow.change > 0 else '▼' if data.Dow.change < 0 else '-' }} {{ data.Dow.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.NASDAQ.change > 0 else '#1d3557' if data.NASDAQ.change < 0 else '#333' }};">
+                                    {{ data.NASDAQ.price }}<br>
+                                    <span style="font-size: 0.9em;">
+                                        {{ '▲' if data.NASDAQ.change > 0 else '▼' if data.NASDAQ.change < 0 else '-' }} {{ data.NASDAQ.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 50%;">상해 종합</th>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 50%;">니케이225</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.Shanghai.change > 0 else '#1d3557' if data.Shanghai.change < 0 else '#333' }};">
+                                    {{ data.Shanghai.price }}<br>
+                                    <span style="font-size: 0.9em;">
+                                        {{ '▲' if data.Shanghai.change > 0 else '▼' if data.Shanghai.change < 0 else '-' }} {{ data.Shanghai.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.Nikkei.change > 0 else '#1d3557' if data.Nikkei.change < 0 else '#333' }};">
+                                    {{ data.Nikkei.price }}<br>
+                                    <span style="font-size: 0.9em;">
+                                        {{ '▲' if data.Nikkei.change > 0 else '▼' if data.Nikkei.change < 0 else '-' }} {{ data.Nikkei.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- 환율 -->
+                    <h3 style="color: #555; border-bottom: 1px solid #ddd; padding-bottom: 5px;">환율</h3>
+                    <table width="100%" style="border-collapse: collapse; text-align: center;">
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 50%;">원/달러</th>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 50%;">중국 위안/달러</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.USD_KRW.change > 0 else '#1d3557' if data.USD_KRW.change < 0 else '#333' }};">
+                                    {{ data.USD_KRW.price }}<br>
+                                    <span style="font-size: 0.9em;">
+                                        {{ '▲' if data.USD_KRW.change > 0 else '▼' if data.USD_KRW.change < 0 else '-' }} {{ data.USD_KRW.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.USD_CNY.change > 0 else '#1d3557' if data.USD_CNY.change < 0 else '#333' }};">
+                                    {{ data.USD_CNY.price }}<br>
+                                    <span style="font-size: 0.9em;">
+                                        {{ '▲' if data.USD_CNY.change > 0 else '▼' if data.USD_CNY.change < 0 else '-' }} {{ data.USD_CNY.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+                
+                <td width="4%"></td> <!-- 여백 -->
+
+                <td width="48%" valign="top">
+                    <!-- 상품 -->
+                    <h3 style="color: #555; border-bottom: 1px solid #ddd; padding-bottom: 5px;">상품</h3>
+                    <table width="100%" style="border-collapse: collapse; text-align: center;">
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9; width: 40%;">금</th>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.Gold.change > 0 else '#1d3557' if data.Gold.change < 0 else '#333' }};">
+                                    {{ data.Gold.price }} 
+                                    <span style="font-size: 0.9em; margin-left: 10px;">
+                                        {{ '▲' if data.Gold.change > 0 else '▼' if data.Gold.change < 0 else '-' }} {{ data.Gold.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9;">은</th>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.Silver.change > 0 else '#1d3557' if data.Silver.change < 0 else '#333' }};">
+                                    {{ data.Silver.price }} 
+                                    <span style="font-size: 0.9em; margin-left: 10px;">
+                                        {{ '▲' if data.Silver.change > 0 else '▼' if data.Silver.change < 0 else '-' }} {{ data.Silver.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 12px; background-color: #f9f9f9;">WTI</th>
+                            <td style="border: 1px solid #ddd; padding: 12px;">
+                                <div style="color: {{ '#e63946' if data.WTI.change > 0 else '#1d3557' if data.WTI.change < 0 else '#333' }};">
+                                    {{ data.WTI.price }} 
+                                    <span style="font-size: 0.9em; margin-left: 10px;">
+                                        {{ '▲' if data.WTI.change > 0 else '▼' if data.WTI.change < 0 else '-' }} {{ data.WTI.percent }}%
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+        
+        <div style="margin-top: 30px; font-size: 0.8em; color: #888; text-align: right;">
+            Data provided by Yahoo Finance<br>
+            Generated automatically via GitHub Actions
+        </div>
+    </div>
+</body>
+</html>
